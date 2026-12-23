@@ -61,10 +61,10 @@
 
 | 目录 | 用途 |
 | --- | --- |
-| `~/workspace/immich-src` | Git 源码仓库，跟踪本 fork 的 `main`。在这里维护应用代码和 [iPhone 回收站快捷指令](misc/ios-shortcuts/)。 |
+| `~/workspace/immich-src` | Git 源码仓库，跟踪本 fork 的 `main`。在这里维护应用代码。 |
 | `~/workspace/immich` | Docker Compose 部署目录，保存实际使用的 `docker-compose.yml` 和本机 `.env`。在这里启动服务、升级镜像和查看运行状态。 |
 
-在 GitHub 维护源码。部署地址、真实存储路径、数据库密码和 API 密钥放在部署主机的 `.env`，避免提交到 Git。快捷指令的服务器地址和 API 密钥在 iPhone 导入时填写。
+在 GitHub 维护源码。部署地址、真实存储路径、数据库密码和 API 密钥放在部署主机的 `.env`，避免提交到 Git。
 
 ### 使用官方镜像部署
 
@@ -82,7 +82,7 @@
 
 ### 从源码部署改动
 
-在 `~/workspace/immich-src` 用 `git pull --ff-only` 更新源码。只更新快捷指令或 README 时，现有服务可以继续使用官方镜像。
+在 `~/workspace/immich-src` 用 `git pull --ff-only` 更新源码。只更新 README 时，现有服务可以继续使用官方镜像。
 
 如果要部署修改过的网页或后端，从对应的 Git 提交构建 `immich-server` 镜像，给镜像加上可追溯到该提交的标签，并在部署目录的 Compose 文件中更新 `immich-server.image`。如果还修改了机器学习服务，同样更新它的镜像。然后在部署目录执行 `docker compose up -d` 并检查 `docker compose ps`。
 
