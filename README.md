@@ -57,6 +57,35 @@
 > [!NOTE]
 > You can find the main documentation, including installation guides, at https://immich.app/.
 
+## 本仓库的维护与部署
+
+| 目录 | 用途 |
+| --- | --- |
+| `~/workspace/immich-src` | Git 源码仓库，跟踪本 fork 的 `main`。在这里维护应用代码和 [iPhone 回收站快捷指令](misc/ios-shortcuts/)。 |
+| `~/workspace/immich` | Docker Compose 部署目录，保存实际使用的 `docker-compose.yml` 和本机 `.env`。在这里启动服务、升级镜像和查看运行状态。 |
+
+在 GitHub 维护源码。部署地址、真实存储路径、数据库密码和 API 密钥放在部署主机的 `.env`，避免提交到 Git。快捷指令的服务器地址和 API 密钥在 iPhone 导入时填写。
+
+### 使用官方镜像部署
+
+1. 首次部署时，从 [同一个 Immich 官方发行版本](https://github.com/immich-app/immich/releases) 下载 `docker-compose.yml` 和 `example.env`，放到部署目录。将 `example.env` 复制为本机 `.env`，填写存储路径、数据库密码和对应的 `IMMICH_VERSION`。
+2. 在部署目录拉取镜像并启动服务。
+
+   ```bash
+   cd ~/workspace/immich
+   docker compose pull
+   docker compose up -d
+   docker compose ps
+   ```
+
+3. 升级前备份数据库和媒体文件，查看目标版本的升级说明。保留自己的 `.env` 和数据路径，按版本要求更新 Compose 文件和 `IMMICH_VERSION`，再执行上面的命令。
+
+### 从源码部署改动
+
+在 `~/workspace/immich-src` 用 `git pull --ff-only` 更新源码。只更新快捷指令或 README 时，现有服务可以继续使用官方镜像。
+
+如果要部署修改过的网页或后端，从对应的 Git 提交构建 `immich-server` 镜像，给镜像加上可追溯到该提交的标签，并在部署目录的 Compose 文件中更新 `immich-server.image`。如果还修改了机器学习服务，同样更新它的镜像。然后在部署目录执行 `docker compose up -d` 并检查 `docker compose ps`。
+
 ## Links
 
 - [Documentation](https://docs.immich.app/)
